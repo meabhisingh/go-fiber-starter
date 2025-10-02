@@ -1,0 +1,26 @@
+# .air.toml
+
+# The root directory of your project.
+root = "."
+# A temporary directory for the compiled binary.
+tmp_dir = "tmp"
+
+[build]
+# Command to build your application.
+cmd = "go build -o ./tmp/main.exe ./cmd/main.go"
+# The command to run the compiled binary.
+bin = "./tmp/main.exe"
+# Watch for changes in these file types.
+include_ext = ["go", "tpl", "tmpl", "html"]
+# Ignore these directories.
+exclude_dir = ["assets", "tmp", "vendor", "test"]
+# Add a delay before restarting.
+delay = 1000 # ms
+
+[log]
+# Show timestamps in logs.
+time = true
+
+[misc]
+# Clean up the tmp directory on exit.
+clean_on_exit = true
